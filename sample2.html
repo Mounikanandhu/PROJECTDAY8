@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Word Counter</title>
+</head>
+<body>
+  <h2>Word Counter</h2>
+  <input type="text" id="sentence" placeholder="Enter a sentence">
+  <button onclick="countWords()">Count Words</button>
+  <p id="result"></p>
+
+  <script>
+    function countWords() {
+      let sentence = document.getElementById("sentence").value.trim();
+      if (sentence === "") {
+        document.getElementById("result").innerText = "Please enter a sentence.";
+        return;
+      }
+      // Split by spaces and filter out empty strings
+      let words = sentence.split(" ").filter(word => word !== "");
+      document.getElementById("result").innerText = "Word Count: " + words.length;
+    }
+  </script>
+</body>
+</html>
